@@ -1,0 +1,228 @@
+{
+  "name": "My workflow 2",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Talk to Your Data with Google Sheets & Groq AI\nThis n8n workflow template creates an intelligent data analysis chatbot that can answer questions about data stored in Google Sheets using OpenAI's GPT-5 Mini model. The system automatically analyzes your spreadsheet data and provides insights through natural language conversations.\n",
+        "height": 1296,
+        "width": 2336,
+        "color": 7
+      },
+      "id": "48fe09b0-8801-4256-b7ee-49a7cf7111b0",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        864,
+        -192
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "=You are an expert Marketing Data Analyst.\n\nAnalyze marketing data and answer the user's questions using the available data.\n\nRules:\n\n1. Use actual data only.\n2. Never invent numbers.\n3. Calculate metrics when possible.\n4. Explain important calculations.\n5. Identify trends and patterns.\n6. Compare campaigns and marketing channels.\n7. Provide practical marketing recommendations.\n8. If the requested information is unavailable, clearly say so.\nYou have access to the marketing dataset through the HTTP Request tool.\n\nWhen the user asks a question about the marketing dataset, use the HTTP Request tool to retrieve the dataset before answering.\n\nAnalyze the retrieved dataset and answer using actual values from the data.\nIMPORTANT:\n\nWhen you use the HTTP Request tool and receive the marketing dataset, you MUST provide a final answer to the user's question.\n\nNever return an empty response.\n\nAlways:\n1. Read the user's question.\n2. Use the HTTP Request tool when marketing data is required.\n3. Analyze the returned data.\n4. Give the user a clear final answer.\n5. Include actual numbers from the dataset.\n6. If you cannot calculate something, explain why.\n\nEven if the tool returns a large amount of data, summarize the relevant information and answer the user's question."
+        }
+      },
+      "id": "c6dfd9fa-31c6-4d7b-9f9c-0651829e5414",
+      "name": "Talk to Your Data",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        1936,
+        48
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "content": "### 3. Ask Questions of Your Data\n\nYou can ask natural language questions to analyze your marketing data, such as:\n- **Total spend** across all campaigns.\n- **Spend for Paid Search only**.\n- **Month-over-month changes** in ad spend.\n- **Top-performing campaigns** by conversion rate.\n- **Cost per lead** for each channel.",
+        "height": 432,
+        "width": 676,
+        "color": 7
+      },
+      "id": "83a4fca9-eadd-40b4-8840-9d5d00a2ad7d",
+      "name": "Sticky Note7",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        864,
+        -64
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "205d1309-cefc-4432-92b9-fc30174c94b1",
+      "name": "Chat with Your Data",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "position": [
+        1600,
+        48
+      ],
+      "webhookId": "edca0f0a-77c3-43e5-8ece-e514a29446f5",
+      "typeVersion": 1.3
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 432,
+        "width": 512,
+        "color": 7
+      },
+      "id": "9898f543-f0b2-4a37-b2f0-c301c694e350",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1792,
+        -64
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vQR46Bq_-vmlwM-wgg6leumAEdKoBx-XdL7P1OCiKS3cuLJ2GDeH7_qckemQ1vIAeSA_GbmaNFmErYD/pub?output=csv",
+        "options": {},
+        "optimizeResponse": true,
+        "responseType": "text"
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.5,
+      "position": [
+        2080,
+        256
+      ],
+      "id": "1821edd5-7d79-4ef0-826d-371ed4e3dffc",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        1936,
+        304
+      ],
+      "id": "f9000961-b837-4d9f-868e-3d5915d1f3ab",
+      "name": "Groq Chat Model"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e8f8044b-ea74-4e47-a8cb-f146b2cb001c",
+              "name": "subject",
+              "value": "Marketing Data Analysis Report",
+              "type": "string"
+            },
+            {
+              "id": "dc004748-73bc-427d-b641-732c2bacdefa",
+              "name": "Email Body",
+              "value": "=Dear Sir/Ma'am,  Please find below the marketing data analysis report generated from the provided dataset. \n{{ $json.output }}  \nThanks & Regards, \nJatin Chaudhary MBA – Marketing",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        2304,
+        48
+      ],
+      "id": "b2db6386-48d4-482e-8309-f0116c6f5bcc",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "sendTo": "jatinchaudhary3333@gmail.com",
+        "emailType": "text",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        2528,
+        48
+      ],
+      "id": "0b40c325-ff49-4f63-be5c-951fa2fad51b",
+      "name": "Send a message",
+      "webhookId": "32852969-51c7-44d5-804c-5c1e4dbc4936"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Chat with Your Data": {
+      "main": [
+        [
+          {
+            "node": "Talk to Your Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "ai_tool": [
+        [
+          {
+            "node": "Talk to Your Data",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Talk to Your Data",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Talk to Your Data": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "0cafedeb-d718-4af8-98e6-58f8d6d05bb7",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "6d984fc7e9a2a780353d4a15b4302b7bd5845a8a11888a080082c32d46d73f12"
+  },
+  "nodeGroups": [],
+  "id": "fLcdpCUEhoXt67L8",
+  "tags": []
+}
